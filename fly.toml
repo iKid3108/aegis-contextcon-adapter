@@ -1,0 +1,27 @@
+# Aegis Quartet ContextCon adapter — Fly.io runtime (Diki decision 20 Dec 2026)
+# Region sin (Singapore) = nearest to Indonesia. Smallest machine,
+# auto-stop when idle to conserve the $1 welcome credit (expires 27 Dec 2026).
+app = "aegis-contextcon-adapter"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
